@@ -13,8 +13,8 @@ from discord.ext import commands
 DISCORD_TOKEN = os.environ.get("DISCORD_TOKEN")
 LLM_API_KEY = os.environ.get("LLM_API_KEY")
 OPENAI_BASE_URL = os.environ.get("OPENAI_BASE_URL", "https://api.electronhub.ai/v1")
-PRIMARY_MODEL = os.environ.get("PRIMARY_MODEL", "deepseek-v4.1-flash:free")
-FALLBACK_MODEL = os.environ.get("FALLBACK_MODEL", "gpt-oss-120b:free")
+PRIMARY_MODEL = os.environ.get("PRIMARY_MODEL", "llama-3.3-70b-versatile")
+FALLBACK_MODEL = os.environ.get("FALLBACK_MODEL", "llama-3.1-8b-instant")
 
 # ---------------------------------------------------------------------------
 # Flask keep-alive server (so Render free tier doesn't sleep)
