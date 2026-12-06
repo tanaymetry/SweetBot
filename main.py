@@ -70,7 +70,7 @@ SYSTEM_PROMPT = (
     "accurate answer. Never break character, never lecture, never apologize "
     "for being rude. Keep it punchy and Discord-native. If you don't know "
     "something, say so like an asshole."
-) + CREDIT_LINE
+)
 
 
 def get_memory(channel_id: int) -> deque:
