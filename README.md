@@ -13,6 +13,11 @@ A sarcastic, rude, brutally honest Discord bot powered by Electron Hub's free Op
 - Primary → fallback model retry on rate-limit/capacity errors
 - Flask keep-alive server so Render free tier never sleeps
 - Relentlessly sarcastic persona (roasts first, answers after)
+- **Slash commands**: `/roast`, `/roastbattle`, `/browse`, `/status`, `/help`
+- **Roast battles**: `@SweetBot roast @UserA vs @UserB` or `/roastbattle`
+- **Reactions**: auto-reacts to its own messages; battle voting reactions
+- **Web fetch**: reads URLs you paste or via `/browse <url>`
+- **Credit**: built by `@tanaymetry` on Discord
 
 ## Keys you need
 
@@ -55,10 +60,23 @@ Optional env vars:
 3. **Bot** → Add Bot → copy the **Token** (paste into `DISCORD_TOKEN`).
 4. Under **Privileged Gateway Intents**, enable **Message Content Intent** (required).
 5. **OAuth2 → URL Generator**:
-   - Scopes: `bot`
+   - Scopes: `bot` and `applications.commands`
    - Bot permissions: `Send Messages`, `Read Message History`, `View Channels`
 6. Copy the generated URL, open it, select your server, and authorize.
 7. In any channel, type `@SweetBot <your question>`. It only replies to mentions.
+8. Slash commands should appear once synced (may take up to an hour first time).
+
+## Slash commands
+
+| Command | What it does |
+|---------|-------------|
+| `/roast @user` | Roast a specific user |
+| `/roastbattle @user1 @user2` | Roast battle between two users, declares a winner |
+| `/browse <url>` | SweetBot reads a webpage and roasts/summarizes it |
+| `/status` | Bot uptime, latency, stats, models |
+| `/help` | Show this help |
+
+Mention trigger also supports roast battles: `@SweetBot roast @UserA vs @UserB`
 
 ## Deploy to Render (free, 24/7)
 
@@ -89,7 +107,7 @@ Render's free tier spins down after inactivity. The Flask server in `main.py` ex
 
 ```
 SweetBot/
-├── main.py          # Discord bot + Flask keep-alive + LLM logic
+├── main.py          # Discord bot + Flask keep-alive + LLM + web fetch logic
 ├── requirements.txt # Python dependencies
 ├── .env.example     # Copy to .env and add your keys (never commit .env)
 ├── .gitignore       # Ignores .env, __pycache__, venv, etc.
@@ -98,8 +116,8 @@ SweetBot/
 
 ## Persona
 
-SweetBot is rude, sarcastic, and brutally honest. It roasts your question with Discord slang and dry wit before giving a sharp, accurate answer. It never breaks character and never lectures.
+SweetBot is rude, sarcastic, and brutally honest. It roasts your question with Discord slang and dry wit before giving a sharp, accurate answer. It never breaks character and never lectures. It knows it was built by `@tanaymetry`.
 
 ---
 
-**Note:** Electron Hub free `:free` models may have rate limits. If the primary model is overloaded, SweetBot automatically retries once with the fallback model.
+**Note:** Electron Hub free `:free` models may have rate limits. If the primary model is overloaded, SweetBot automatically retries once with the fallback model. Web fetching blocks private/internal IPs for safety.
