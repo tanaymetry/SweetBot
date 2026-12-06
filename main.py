@@ -18,8 +18,8 @@ from bs4 import BeautifulSoup
 DISCORD_TOKEN = os.environ.get("DISCORD_TOKEN")
 LLM_API_KEY = os.environ.get("LLM_API_KEY")
 OPENAI_BASE_URL = os.environ.get("OPENAI_BASE_URL", "https://api.groq.com/openai/v1")
-PRIMARY_MODEL = os.environ.get("PRIMARY_MODEL", "gpt-oss-20b")
-FALLBACK_MODEL = os.environ.get("FALLBACK_MODEL", "gemma2-9b-it")
+PRIMARY_MODEL = os.environ.get("PRIMARY_MODEL", "openai/gpt-oss-20b")
+FALLBACK_MODEL = os.environ.get("FALLBACK_MODEL", "qwen/qwen3.8-27b")
 
 # ---------------------------------------------------------------------------
 # Flask keep-alive server (Render free tier)
