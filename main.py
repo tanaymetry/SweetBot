@@ -17,9 +17,9 @@ from bs4 import BeautifulSoup
 # ---------------------------------------------------------------------------
 DISCORD_TOKEN = os.environ.get("DISCORD_TOKEN")
 LLM_API_KEY = os.environ.get("LLM_API_KEY")
-OPENAI_BASE_URL = os.environ.get("OPENAI_BASE_URL", "https://api.electronhub.ai/v1")
-PRIMARY_MODEL = os.environ.get("PRIMARY_MODEL", "deepseek-v4.1-flash:free")
-FALLBACK_MODEL = os.environ.get("FALLBACK_MODEL", "gpt-oss-120b:free")
+OPENAI_BASE_URL = os.environ.get("OPENAI_BASE_URL", "https://api.groq.com/openai/v1")
+PRIMARY_MODEL = os.environ.get("PRIMARY_MODEL", "llama-3.3-70b-versatile")
+FALLBACK_MODEL = os.environ.get("FALLBACK_MODEL", "llama-3.1-8b-instant")
 
 # ---------------------------------------------------------------------------
 # Flask keep-alive server (Render free tier)
@@ -122,9 +122,11 @@ async def get_llm_reply(messages: list[dict], model: str | None = None,
             last_error = exc
             msg = str(exc).lower()
             if "rate limit" in msg or "capacity" in msg or "overloaded" in msg or "429" in msg:
+                print(f"Model {m} rate-limited/capacity, trying fallback...")
                 continue
+            print(f"Model {m} failed with: {exc}")
             raise
-    raise RuntimeError(f"LLM failed on all models. Last error: {last_error}")
+    raise RuntimeError(f"LLM failed on all models ({model}, {FALLBACK_MODEL}). Last error: {last_error}")
 
 
 # ---------------------------------------------------------------------------
