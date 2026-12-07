@@ -509,7 +509,15 @@ async def status_cmd(interaction: discord.Interaction):
     )
     embed.add_field(name="Memory", value=f"{len(channel_memory)} channels tracked", inline=True)
     embed.set_footer(text=f"Built by {BOT_CREDIT} on Discord")
-    await interaction.response.send_message(embed=embed)
+    try:
+        await interaction.response.send_message(embed=embed)
+    except discord.Forbidden:
+        try:
+            await interaction.user.send(
+                "I can't talk in that channel. Give SweetBot **Send Messages** permissions, then try again."
+            )
+        except Exception:
+            pass
 
 
 @bot.tree.command(name="help", description="SweetBot commands")
@@ -521,7 +529,15 @@ async def help_cmd(interaction: discord.Interaction):
     embed.add_field(name="/browse <url>", value="I read a webpage and roast it.", inline=False)
     embed.add_field(name="/status", value="Bot stats and uptime.", inline=False)
     embed.set_footer(text=f"Built by {BOT_CREDIT} on Discord")
-    await interaction.response.send_message(embed=embed, ephemeral=True)
+    try:
+        await interaction.response.send_message(embed=embed, ephemeral=True)
+    except discord.Forbidden:
+        try:
+            await interaction.user.send(
+                "I can't talk in that channel. Give SweetBot **Send Messages** permissions, then try again."
+            )
+        except Exception:
+            pass
 
 
 # ---------------------------------------------------------------------------
