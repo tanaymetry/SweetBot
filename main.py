@@ -373,10 +373,19 @@ async def on_message(message: discord.Message):
 
     memory.append(("assistant", reply))
 
-    sent = await message.channel.send(reply)
+    try:
+        sent = await message.channel.send(reply)
+    except discord.Forbidden:
+        try:
+            await message.author.send(
+                "I can't talk in that channel. Give SweetBot **Send Messages** and **Add Reactions** permissions, then try again."
+            )
+        except Exception:
+            pass
+        return
     try:
         await sent.add_reaction(pick_reaction())
-    except Exception:
+    except discord.Forbidden:
         pass
 
 
@@ -398,7 +407,15 @@ async def roast_cmd(interaction: discord.Interaction, user: discord.User):
     except Exception as exc:
         reply = f"Even I can't roast {target} right now. ({exc})"
     bot_stats["roasts"] += 1
-    await interaction.followup.send(reply)
+    try:
+        await interaction.followup.send(reply)
+    except discord.Forbidden:
+        try:
+            await interaction.user.send(
+                "I can't talk in that channel. Give SweetBot **Send Messages** and **Add Reactions** permissions, then try again."
+            )
+        except Exception:
+            pass
 
 
 @bot.tree.command(name="roastbattle", description="Roast battle between two users")
@@ -419,7 +436,15 @@ async def roastbattle_cmd(interaction: discord.Interaction, user1: discord.User,
     except Exception as exc:
         reply = f"The battle got cancelled because I choked. ({exc})"
     bot_stats["battles"] += 1
-    await interaction.followup.send(reply)
+    try:
+        await interaction.followup.send(reply)
+    except discord.Forbidden:
+        try:
+            await interaction.user.send(
+                "I can't talk in that channel. Give SweetBot **Send Messages** and **Add Reactions** permissions, then try again."
+            )
+        except Exception:
+            pass
 
 
 @bot.tree.command(name="browse", description="SweetBot reads and roasts a webpage")
@@ -427,7 +452,15 @@ async def browse_cmd(interaction: discord.Interaction, url: str):
     await interaction.response.defer()
     fetched, err = await fetch_url(url)
     if err and "Blocked" in str(err):
-        await interaction.followup.send(f"Can't open that: {err}")
+        try:
+            await interaction.followup.send(f"Can't open that: {err}")
+        except discord.Forbidden:
+            try:
+                await interaction.user.send(
+                    "I can't talk in that channel. Give SweetBot **Send Messages** permissions, then try again."
+                )
+            except Exception:
+                pass
         return
     bot_stats["web_fetches"] += 1
     prompt = (
@@ -441,7 +474,15 @@ async def browse_cmd(interaction: discord.Interaction, url: str):
         reply = await agent_reply(history)
     except Exception as exc:
         reply = f"Tried to read that page and my brain melted. ({exc})"
-    await interaction.followup.send(reply)
+    try:
+        await interaction.followup.send(reply)
+    except discord.Forbidden:
+        try:
+            await interaction.user.send(
+                "I can't talk in that channel. Give SweetBot **Send Messages** permissions, then try again."
+            )
+        except Exception:
+            pass
 
 
 @bot.tree.command(name="status", description="Bot status and stats")
